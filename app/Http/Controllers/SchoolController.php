@@ -30,12 +30,8 @@ class SchoolController extends Controller
         if (!isset($request->order)) {
             $request->order='lastVersion';
         }
-        if (isset($request->order) && $request->order!='noOrder') {
-            if($request->order=="viewCount"){
-                $query->orderBy('viewCount','desc');
-            }else if($request->order=="lastVersion"){
-                $query->orderBy('version','desc');
-            }
+        if ($request->order=="lastVersion") {
+            $query->orderBy('version','desc');
         }
         if (isset($request->subject) && $request->subject!=0) {
             $selected_subject_id=$request->subject;
@@ -46,7 +42,19 @@ class SchoolController extends Controller
             );
         }
         $order= $request->order;
-        $studyGuides= $query->get()->unique('origin_study_guide_id');
+        $versions= $query->get();
+        // Total views of a guide is the sum over all of its versions
+        $totalViews= $versions->groupBy('origin_study_guide_id')->map->sum('viewCount');
+        // Show only the newest version of each guide
+        $studyGuides= $versions->sortByDesc('version')->unique('origin_study_guide_id')->values();
+        foreach ($studyGuides as $guide) {
+            $guide->totalViewCount= $totalViews[$guide->origin_study_guide_id];
+        }
+        if ($request->order=="viewCount") {
+            $studyGuides= $studyGuides->sortByDesc('totalViewCount')->values();
+        } else if ($request->order=="lastVersion") {
+            $studyGuides= $studyGuides->sortByDesc('version')->values();
+        }
         //I should be skinned alive
         return view('school',
         [

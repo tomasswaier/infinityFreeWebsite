@@ -6,6 +6,7 @@
     $secondaryButton = 'rounded-lg border border-project-blue bg-white px-4 py-2 text-sm font-semibold text-project-dark-blue '
                      . 'transition-colors hover:bg-project-light-blue '
                      . 'focus:outline-none focus-visible:ring-2 focus-visible:ring-project-blue focus-visible:ring-offset-2';
+    $canSeeViews = Auth::user() && supervisesSchool(Auth::user(), $school_id);
 @endphp
 
 <div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 text-project-super-blue">
@@ -19,7 +20,7 @@
     </header>
 
     {{-- Admin --}}
-    @if(Auth::user() && supervisesSchool(Auth::user(), $school_id))
+    @if($canSeeViews)
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-project-super-blue px-6 py-4 text-project-white">
             <h2 class="text-lg font-bold">Admin panel</h2>
             <a href="{{ url('admin/studyGuide/create/'.$school_id) }}"
@@ -66,6 +67,9 @@
                         <tr>
                             <th class="px-6 py-3 font-semibold">Name</th>
                             <th class="w-32 px-6 py-3 font-semibold">Version</th>
+                            @if($canSeeViews)
+                                <th class="w-32 px-6 py-3 font-semibold">Views</th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-project-light-blue">
@@ -80,10 +84,13 @@
                                 <td class="px-6 py-3">
                                     <span class="rounded-full bg-project-light-blue px-3 py-1 text-sm text-project-dark-blue">{{ $study_guide->version }}</span>
                                 </td>
+                                @if($canSeeViews)
+                                    <td class="px-6 py-3">{{ $study_guide->totalViewCount }}</td>
+                                @endif
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="2" class="px-6 py-8 text-center text-project-dark-blue/70">
+                                <td colspan="{{ $canSeeViews ? 3 : 2 }}" class="px-6 py-8 text-center text-project-dark-blue/70">
                                     No study guides match these filters. Try choosing a different subject.
                                 </td>
                             </tr>

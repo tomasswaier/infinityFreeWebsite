@@ -236,14 +236,12 @@
                                 @endif
                             @endforeach
                         </div>
-                        <div class="p-2" name='explanation'
+                        <div class="pt-1 max-w-full" name='explanation'
                             @if( !$displayCorrectAnswers==true)
                             hidden
                             @endif
                         >
-                            <pre class="text-slate-500">
-                               {{$question['explanation_text']}}
-                            </pre>
+                            <p class="m-0 text-slate-500 whitespace-pre-wrap break-words">{{trim($question['explanation_text'])}}</p>
                         </div>
                     </td>
                 </tr>
