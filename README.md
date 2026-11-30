@@ -1,6 +1,6 @@
 # Exam Prep Website
 
-A website I created to help my peers prepare for exams more easily. It does **not** store any user data it doesn't need(only started user data is authentication for admins and submit counters.
+A website I created to help my peers prepare for exams more easily. It does **not** store any user data it doesn't need(only started user data is authentication for admins and submit counters).
 
 Hosted at: https://maryann.free.nf/school/2
 
@@ -31,9 +31,9 @@ As of 30.11.2026:
 - Change the question creator so that multiple images can exist under one question.
 - Fix the `booleanquestiononecorrect` display. At the moment it is always in the same order, it should be randomized.
 
-### AI
+### AI Usage in project
 
-- **MCP:** Most of this project was written by hand as I was learning Laravel. AI was used heavily only during the last restyle of a few pages. If anyone would like to contribute feel free, but please test your features first.
+- **AI:** Most of this project was written by hand as I was learning Laravel. AI was used heavily only during the last restyle of a few pages. If anyone would like to contribute feel free, but please test your features first.
 
 ### Other
 
